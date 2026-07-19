@@ -18,15 +18,15 @@ class ResultsScreen extends ConsumerWidget {
         body: SafeArea(
           child: Column(
             children: [
-              const Expanded(
+              Expanded(
                 child: Padding(
-                  padding: EdgeInsets.fromLTRB(24, 40, 24, 0),
+                  padding: const EdgeInsets.fromLTRB(24, 40, 24, 0),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text('🃏', style: TextStyle(fontSize: 56)),
-                      SizedBox(height: 12),
-                      Text(
+                      const Text('🃏', style: TextStyle(fontSize: 56)),
+                      const SizedBox(height: 12),
+                      const Text(
                         'Troll Round!',
                         style: TextStyle(
                           color: kColorTextDark,
@@ -34,8 +34,8 @@ class ResultsScreen extends ConsumerWidget {
                           fontWeight: FontWeight.w800,
                         ),
                       ),
-                      SizedBox(height: 4),
-                      Text(
+                      const SizedBox(height: 4),
+                      const Text(
                         'You were all played — no points this round.',
                         textAlign: TextAlign.center,
                         style: TextStyle(color: kColorTextMid, fontSize: 13),
