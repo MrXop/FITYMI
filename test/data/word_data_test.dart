@@ -9,9 +9,9 @@ void main() {
     }
   });
 
-  test('each category has at least 25 words', () {
+  test('each category has at least 100 words', () {
     for (final entry in wordData.entries) {
-      expect(entry.value.length, greaterThanOrEqualTo(25),
+      expect(entry.value.length, greaterThanOrEqualTo(100),
           reason: '${entry.key} has too few words');
     }
   });
