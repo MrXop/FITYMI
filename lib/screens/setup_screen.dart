@@ -121,6 +121,18 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
                       ],
                     ),
                     const SizedBox(height: 10),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text('🃏 Troll mode', style: TextStyle(color: kColorTextMid)),
+                        Switch(
+                          value: state.trollModeEnabled,
+                          onChanged: (_) => ref.read(gameProvider.notifier).toggleTrollMode(),
+                          activeColor: kColorSecondary,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
                     Row(children: [
                       Expanded(child: _modeButton(context, GameMode.word, '📝 Word Game', state.gameMode)),
                       const SizedBox(width: 8),
