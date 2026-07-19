@@ -20,10 +20,33 @@ class RoleRevealScreen extends ConsumerStatefulWidget {
   ConsumerState<RoleRevealScreen> createState() => _RoleRevealScreenState();
 }
 
-class _RoleRevealScreenState extends ConsumerState<RoleRevealScreen> {
+class _RoleRevealScreenState extends ConsumerState<RoleRevealScreen>
+    with SingleTickerProviderStateMixin {
   bool _isHolding = false;
   bool _hasHeld = false;
   DateTime? _holdStart;
+  late AnimationController _bounceController;
+  late Animation<double> _bounceAnim;
+
+  @override
+  void initState() {
+    super.initState();
+    _bounceController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 500),
+    );
+    _bounceAnim = TweenSequence([
+      TweenSequenceItem(tween: Tween(begin: 1.0, end: 1.08), weight: 1),
+      TweenSequenceItem(tween: Tween(begin: 1.08, end: 0.95), weight: 1),
+      TweenSequenceItem(tween: Tween(begin: 0.95, end: 1.0), weight: 1),
+    ]).animate(CurvedAnimation(parent: _bounceController, curve: Curves.easeInOut));
+  }
+
+  @override
+  void dispose() {
+    _bounceController.dispose();
+    super.dispose();
+  }
 
   void _onHoldStart() {
     setState(() {
@@ -37,7 +60,10 @@ class _RoleRevealScreenState extends ConsumerState<RoleRevealScreen> {
         DateTime.now().difference(_holdStart!).inMilliseconds >= 1500;
     setState(() {
       _isHolding = false;
-      if (held) _hasHeld = true;
+      if (held) {
+        _hasHeld = true;
+        _bounceController.forward(from: 0);
+      }
     });
   }
 
@@ -136,7 +162,10 @@ class _RoleRevealScreenState extends ConsumerState<RoleRevealScreen> {
                                 style: TextStyle(
                                     color: kColorSecondary, fontSize: 36)),
                             SizedBox(height: 6),
-                            Text('Done! Pass the phone back.',
+                            Text('Done! Pass the phone back,',
+                                style: TextStyle(
+                                    color: kColorTextMid, fontSize: 14)),
+                            Text('then tap the button below.',
                                 style: TextStyle(
                                     color: kColorTextMid, fontSize: 14)),
                           ])
@@ -181,7 +210,10 @@ class _RoleRevealScreenState extends ConsumerState<RoleRevealScreen> {
 
               // Bottom action — Hold button or Next Player
               if (_hasHeld)
-                CtaButton(label: 'Next Player →', onPressed: _next)
+                ScaleTransition(
+                  scale: _bounceAnim,
+                  child: CtaButton(label: 'Next Player →', onPressed: _next),
+                )
               else
                 Listener(
                   onPointerDown: (_) => _onHoldStart(),
