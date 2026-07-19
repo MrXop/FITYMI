@@ -77,10 +77,10 @@ class _RoleRevealScreenState extends ConsumerState<RoleRevealScreen> {
                     const Text('Press and hold to see your role',
                         style: TextStyle(color: kColorTextMid, fontSize: 13)),
                     const SizedBox(height: 16),
-                    GestureDetector(
-                      onTapDown: (_) => _onHoldStart(),
-                      onTapUp: (_) => _onHoldEnd(),
-                      onTapCancel: _onHoldEnd,
+                    Listener(
+                      onPointerDown: (_) => _onHoldStart(),
+                      onPointerUp: (_) => _onHoldEnd(),
+                      onPointerCancel: (_) => _onHoldEnd(),
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 32, vertical: 16),
