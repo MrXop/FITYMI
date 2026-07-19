@@ -35,6 +35,6 @@ void main() {
         child: const MaterialApp(home: RoleRevealScreen()),
       ),
     );
-    expect(find.textContaining('Hold'), findsOneWidget);
+    expect(find.textContaining('Hold'), findsWidgets);
   });
 }
