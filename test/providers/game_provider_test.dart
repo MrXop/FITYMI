@@ -310,5 +310,16 @@ void main() {
       addTearDown(container.dispose);
       expect(container.read(gameProvider).trollModeEnabled, false);
     });
+
+    test('toggleTrollMode flips trollModeEnabled', () {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      final n = container.read(gameProvider.notifier);
+      expect(container.read(gameProvider).trollModeEnabled, false);
+      n.toggleTrollMode();
+      expect(container.read(gameProvider).trollModeEnabled, true);
+      n.toggleTrollMode();
+      expect(container.read(gameProvider).trollModeEnabled, false);
+    });
   });
 }

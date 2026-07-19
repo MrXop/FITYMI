@@ -48,6 +48,9 @@ class GameNotifier extends Notifier<GameState> {
 
   void setGameMode(GameMode mode) => state = state.copyWith(gameMode: mode);
 
+  void toggleTrollMode() =>
+      state = state.copyWith(trollModeEnabled: !state.trollModeEnabled);
+
   void startGame() {
     if (state.players.length < 3 || state.selectedCategories.isEmpty) return;
 
@@ -58,6 +61,7 @@ class GameNotifier extends Notifier<GameState> {
     final imposterIdx = _rng.nextInt(state.players.length);
     final roundNumber = (state.round?.roundNumber ?? 0) + 1;
     final startingPlayer = (roundNumber - 1) % state.players.length;
+    final isTrollRound = state.trollModeEnabled && _rng.nextDouble() < 0.1;
 
     state = state.copyWith(
       phase: GamePhase.roleReveal,
@@ -73,6 +77,7 @@ class GameNotifier extends Notifier<GameState> {
         votes: const {},
         roleRevealProgress: 0,
         roundNumber: roundNumber,
+        isTrollRound: isTrollRound,
       ),
     );
   }
@@ -155,14 +160,16 @@ class GameNotifier extends Notifier<GameState> {
     final imposterName = state.players[round.imposterIndex].name;
     final wins = teamWins;
 
-    final updatedPlayers = state.players.map((p) {
-      if (wins && round.votes[p.name] == imposterName) {
-        return p.copyWith(score: p.score + 1);
-      } else if (!wins && p.name == imposterName) {
-        return p.copyWith(score: p.score + 2);
-      }
-      return p;
-    }).toList();
+    final updatedPlayers = round.isTrollRound
+        ? state.players
+        : state.players.map((p) {
+            if (wins && round.votes[p.name] == imposterName) {
+              return p.copyWith(score: p.score + 1);
+            } else if (!wins && p.name == imposterName) {
+              return p.copyWith(score: p.score + 2);
+            }
+            return p;
+          }).toList();
 
     state = state.copyWith(phase: GamePhase.roundEnd, players: updatedPlayers);
   }
