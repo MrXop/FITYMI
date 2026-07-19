@@ -252,7 +252,7 @@ void main() {
       // Non-imposter voters who voted correctly should have score 1
       final nonImposters = c.read(gameProvider).players.where((p) => p.name != imposterName);
       for (final p in nonImposters) {
-        expect(p.score, greaterThanOrEqualTo(0));
+        expect(p.score, 1);
       }
     });
   });

@@ -78,6 +78,7 @@ class GameNotifier extends Notifier<GameState> {
   }
 
   List<QuestionPair> _buildQuestionPairs(int n) {
+    assert(n >= 3, '_buildQuestionPairs requires at least 3 players');
     final pairs = <QuestionPair>[];
     for (var i = 0; i < n; i++) {
       pairs.add(QuestionPair(i, (i + 1) % n));
@@ -140,6 +141,7 @@ class GameNotifier extends Notifier<GameState> {
     for (final v in round.votes.values) {
       counts[v] = (counts[v] ?? 0) + 1;
     }
+    if (counts.isEmpty) return false;
     final maxVotes = counts.values.reduce(max);
     final topAccused = counts.entries
         .where((e) => e.value == maxVotes)
@@ -166,6 +168,8 @@ class GameNotifier extends Notifier<GameState> {
   }
 
   void startNewRound() {
+    // Round is intentionally not cleared here — startGame() reads
+    // state.round?.roundNumber to compute the next round number.
     state = state.copyWith(phase: GamePhase.setup);
     startGame();
   }
