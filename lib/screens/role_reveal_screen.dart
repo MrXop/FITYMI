@@ -1,8 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../models/enums.dart';
 import '../providers/game_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cta_button.dart';
+
+const _categoryLabels = {
+  Category.food: '🍔 Food',
+  Category.animals: '🐾 Animals',
+  Category.presents: '🎁 Presents',
+  Category.sports: '⚽ Sports',
+  Category.jobs: '💼 Jobs',
+  Category.places: '🌍 Places',
+};
 
 class RoleRevealScreen extends ConsumerStatefulWidget {
   const RoleRevealScreen({super.key});
@@ -119,7 +129,7 @@ class _RoleRevealScreenState extends ConsumerState<RoleRevealScreen> {
                 ),
                 child: _isHolding
                     ? _roleContent(isImposter, round.word,
-                        round.category.name, round.hint)
+                        round.category, round.hint)
                     : _hasHeld
                         ? const Column(children: [
                             Text('✓',
@@ -205,7 +215,8 @@ class _RoleRevealScreenState extends ConsumerState<RoleRevealScreen> {
   }
 
   Widget _roleContent(
-      bool isImposter, String word, String categoryName, String? hint) {
+      bool isImposter, String word, Category category, String? hint) {
+    final categoryLabel = _categoryLabels[category]!;
     if (isImposter) {
       return Column(children: [
         const Text('🕵️', style: TextStyle(fontSize: 40)),
@@ -219,7 +230,7 @@ class _RoleRevealScreenState extends ConsumerState<RoleRevealScreen> {
           ),
         ),
         const SizedBox(height: 4),
-        Text('Category: $categoryName',
+        Text('Category: $categoryLabel',
             style: const TextStyle(color: kColorTextMid, fontSize: 14)),
         if (hint != null) ...[
           const SizedBox(height: 4),
@@ -244,7 +255,7 @@ class _RoleRevealScreenState extends ConsumerState<RoleRevealScreen> {
               fontWeight: FontWeight.w800,
             )),
         const SizedBox(height: 4),
-        Text('Category: $categoryName',
+        Text('Category: $categoryLabel',
             style: const TextStyle(color: kColorTextMid, fontSize: 13)),
         const SizedBox(height: 8),
         const Text('Release to hide',
