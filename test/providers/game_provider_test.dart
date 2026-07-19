@@ -293,4 +293,16 @@ void main() {
       }
     });
   });
+
+  group('troll mode', () {
+    test('isTrollRound defaults to false after startGame', () {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      final n = container.read(gameProvider.notifier);
+      n.addPlayer('Sofia'); n.addPlayer('Mia'); n.addPlayer('Jake');
+      n.toggleCategory(Category.food);
+      n.startGame();
+      expect(container.read(gameProvider).round!.isTrollRound, false);
+    });
+  });
 }

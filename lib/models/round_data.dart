@@ -18,6 +18,7 @@ class RoundData {
   final Map<String, String> votes;
   final int roleRevealProgress;
   final int roundNumber;
+  final bool isTrollRound;
 
   const RoundData({
     required this.word,
@@ -31,6 +32,7 @@ class RoundData {
     required this.votes,
     required this.roleRevealProgress,
     required this.roundNumber,
+    this.isTrollRound = false,
   });
 
   RoundData copyWith({
@@ -45,6 +47,7 @@ class RoundData {
     Map<String, String>? votes,
     int? roleRevealProgress,
     int? roundNumber,
+    bool? isTrollRound,
   }) {
     return RoundData(
       word: word ?? this.word,
@@ -58,6 +61,7 @@ class RoundData {
       votes: votes ?? this.votes,
       roleRevealProgress: roleRevealProgress ?? this.roleRevealProgress,
       roundNumber: roundNumber ?? this.roundNumber,
+      isTrollRound: isTrollRound ?? this.isTrollRound,
     );
   }
 
