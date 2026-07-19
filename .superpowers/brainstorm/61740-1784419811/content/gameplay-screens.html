@@ -1,0 +1,200 @@
+<h2>Gameplay & Post-Round Screens</h2>
+<p class="subtitle">Word game, Question game, Voting, Results, and Round End. How does this feel?</p>
+
+<div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; font-family: sans-serif;">
+
+  <!-- WORD GAME -->
+  <div style="width: 200px;">
+    <div style="text-align: center; font-size: 11px; color: #888; margin-bottom: 8px;">WORD GAME</div>
+    <div style="background: #FFF5EC; border-radius: 28px; border: 2px solid #E8D5C0; box-shadow: 0 4px 20px rgba(0,0,0,0.08); height: 420px; display: flex; flex-direction: column; align-items: center; padding: 22px 18px; text-align: center;">
+
+      <!-- Timer -->
+      <div style="background: #E07A5F; border-radius: 50%; width: 70px; height: 70px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; box-shadow: 0 3px 12px rgba(224,122,95,0.35);">
+        <span style="color: white; font-size: 22px; font-weight: 700;">1:42</span>
+      </div>
+
+      <!-- Current player -->
+      <div style="font-size: 11px; color: #A07858; margin-bottom: 2px;">It's</div>
+      <div style="font-size: 20px; font-weight: 700; color: #5C3D2E; margin-bottom: 14px;">Mia's turn</div>
+
+      <!-- Instruction card -->
+      <div style="background: #F0E8DF; border-radius: 16px; padding: 14px 14px; width: 100%; margin-bottom: 16px;">
+        <div style="font-size: 11px; color: #A07858; margin-bottom: 6px;">Say one adjective to describe the word</div>
+        <div style="font-size: 11px; color: #C0A090; font-style: italic;">Don't say the word itself!</div>
+      </div>
+
+      <!-- Player order -->
+      <div style="font-size: 11px; color: #A07858; margin-bottom: 8px;">Round order</div>
+      <div style="display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;">
+        <div style="background: #E8D5C0; border-radius: 20px; padding: 4px 10px; font-size: 10px; color: #7A5C4A;">Sofia ✓</div>
+        <div style="background: #E07A5F; border-radius: 20px; padding: 4px 10px; font-size: 10px; color: white; font-weight: 600;">Mia ←</div>
+        <div style="background: #FFF5EC; border: 1px solid #D4A574; border-radius: 20px; padding: 4px 10px; font-size: 10px; color: #A07858;">Jake</div>
+        <div style="background: #FFF5EC; border: 1px solid #D4A574; border-radius: 20px; padding: 4px 10px; font-size: 10px; color: #A07858;">Leo</div>
+      </div>
+
+      <div style="flex: 1;"></div>
+      <div style="background: #5C3D2E; color: white; border-radius: 50px; padding: 11px 28px; font-size: 12px; font-weight: 700; cursor: pointer;">
+        Next Player →
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION GAME -->
+  <div style="width: 200px;">
+    <div style="text-align: center; font-size: 11px; color: #888; margin-bottom: 8px;">QUESTION GAME</div>
+    <div style="background: #FFF5EC; border-radius: 28px; border: 2px solid #E8D5C0; box-shadow: 0 4px 20px rgba(0,0,0,0.08); height: 420px; display: flex; flex-direction: column; align-items: center; padding: 22px 18px; text-align: center;">
+
+      <!-- Question counter -->
+      <div style="font-size: 11px; color: #A07858; margin-bottom: 4px;">Question 3 of 8</div>
+      <div style="background: #F0E8DF; border-radius: 50px; height: 6px; width: 100%; margin-bottom: 18px; overflow: hidden;">
+        <div style="background: #E07A5F; height: 100%; width: 37%;"></div>
+      </div>
+
+      <!-- Ask arrow -->
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 18px; width: 100%; justify-content: center;">
+        <div style="background: #BBDEFB; border-radius: 12px; padding: 8px 12px; font-size: 13px; font-weight: 700; color: #1A4A7A;">Sofia</div>
+        <div style="font-size: 18px; color: #E07A5F;">→</div>
+        <div style="background: #C8E6C9; border-radius: 12px; padding: 8px 12px; font-size: 13px; font-weight: 700; color: #2E5C35;">Jake</div>
+      </div>
+
+      <!-- Instruction -->
+      <div style="background: #F0E8DF; border-radius: 16px; padding: 14px; width: 100%; margin-bottom: 16px;">
+        <div style="font-size: 12px; font-weight: 600; color: #5C3D2E; margin-bottom: 4px;">Sofia, ask Jake:</div>
+        <div style="font-size: 11px; color: #7A5C4A; font-style: italic;">"Ask a question about the category"</div>
+      </div>
+
+      <!-- Player Q&A status -->
+      <div style="width: 100%; margin-bottom: 12px;">
+        <div style="font-size: 10px; color: #A07858; margin-bottom: 6px;">Asked / Answered</div>
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <div style="display: flex; justify-content: space-between; font-size: 10px;">
+            <span style="color: #5C3D2E;">Sofia</span>
+            <span>🟠🟠 / ⚪⚪</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 10px;">
+            <span style="color: #5C3D2E;">Mia</span>
+            <span>🟢🟢 / 🟢⚪</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 10px;">
+            <span style="color: #5C3D2E;">Jake</span>
+            <span>⚪⚪ / 🟢🟢</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 10px;">
+            <span style="color: #5C3D2E;">Leo</span>
+            <span>🟢⚪ / 🟢⚪</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex:1;"></div>
+      <div style="background: #5C3D2E; color: white; border-radius: 50px; padding: 11px 20px; font-size: 12px; font-weight: 700; cursor: pointer;">
+        Next Question →
+      </div>
+    </div>
+  </div>
+
+  <!-- VOTING -->
+  <div style="width: 200px;">
+    <div style="text-align: center; font-size: 11px; color: #888; margin-bottom: 8px;">VOTING</div>
+    <div style="background: #FFF5EC; border-radius: 28px; border: 2px solid #E8D5C0; box-shadow: 0 4px 20px rgba(0,0,0,0.08); height: 420px; display: flex; flex-direction: column; padding: 22px 18px 24px;">
+
+      <div style="font-size: 16px; font-weight: 700; color: #5C3D2E; text-align: center; margin-bottom: 4px;">Who's faking it? 🤔</div>
+      <div style="font-size: 11px; color: #A07858; text-align: center; margin-bottom: 16px;">Sofia, tap who you think is the imposter</div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px; flex: 1;">
+        <div style="background: #FFF5EC; border: 2px solid #D4A574; border-radius: 14px; padding: 12px 14px; font-size: 13px; font-weight: 600; color: #5C3D2E; cursor: pointer;">Mia</div>
+        <div style="background: #E07A5F; border: 2px solid #E07A5F; border-radius: 14px; padding: 12px 14px; font-size: 13px; font-weight: 600; color: white; cursor: pointer;">Jake ✓</div>
+        <div style="background: #FFF5EC; border: 2px solid #D4A574; border-radius: 14px; padding: 12px 14px; font-size: 13px; font-weight: 600; color: #5C3D2E; cursor: pointer;">Leo</div>
+      </div>
+
+      <div style="font-size: 10px; color: #A07858; text-align: center; margin: 10px 0;">Voting: Sofia → Jake, Mia → ?, Leo → ?, Jake → ?</div>
+
+      <div style="background: #E07A5F; color: white; border-radius: 50px; padding: 13px; font-size: 13px; font-weight: 700; text-align: center; cursor: pointer; box-shadow: 0 3px 8px rgba(224,122,95,0.3);">
+        Confirm Vote
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div style="width: 200px;">
+    <div style="text-align: center; font-size: 11px; color: #888; margin-bottom: 8px;">RESULTS</div>
+    <div style="background: #FFF5EC; border-radius: 28px; border: 2px solid #E8D5C0; box-shadow: 0 4px 20px rgba(0,0,0,0.08); height: 420px; display: flex; flex-direction: column; align-items: center; padding: 22px 18px 24px; text-align: center;">
+
+      <div style="font-size: 36px; margin-bottom: 8px;">🎉</div>
+      <div style="font-size: 17px; font-weight: 700; color: #5C3D2E; margin-bottom: 4px;">Team wins!</div>
+      <div style="font-size: 11px; color: #A07858; margin-bottom: 20px;">You caught the faker</div>
+
+      <div style="background: #F0E8DF; border-radius: 16px; padding: 14px; width: 100%; margin-bottom: 16px;">
+        <div style="font-size: 11px; color: #A07858; margin-bottom: 8px;">The imposter was…</div>
+        <div style="font-size: 22px; font-weight: 700; color: #E07A5F;">Jake 🕵️</div>
+        <div style="font-size: 11px; color: #7A5C4A; margin-top: 4px;">The word was <strong>Hamburger</strong></div>
+        <div style="font-size: 10px; color: #A07858; margin-top: 2px;">Category: Food · Hint: fast food</div>
+      </div>
+
+      <!-- Vote breakdown -->
+      <div style="width: 100%; margin-bottom: 14px;">
+        <div style="font-size: 10px; color: #A07858; margin-bottom: 6px;">Votes</div>
+        <div style="display: flex; flex-direction: column; gap: 4px; font-size: 11px; text-align: left;">
+          <div style="display: flex; justify-content: space-between;"><span>Sofia</span><span style="color:#E07A5F;">→ Jake ✓</span></div>
+          <div style="display: flex; justify-content: space-between;"><span>Mia</span><span style="color:#E07A5F;">→ Jake ✓</span></div>
+          <div style="display: flex; justify-content: space-between;"><span>Leo</span><span style="color:#81B29A;">→ Sofia ✗</span></div>
+        </div>
+      </div>
+
+      <div style="flex:1;"></div>
+      <div style="background: #5C3D2E; color: white; border-radius: 50px; padding: 12px 28px; font-size: 12px; font-weight: 700; cursor: pointer;">
+        See Scores →
+      </div>
+    </div>
+  </div>
+
+  <!-- ROUND END -->
+  <div style="width: 200px;">
+    <div style="text-align: center; font-size: 11px; color: #888; margin-bottom: 8px;">ROUND END</div>
+    <div style="background: #FFF5EC; border-radius: 28px; border: 2px solid #E8D5C0; box-shadow: 0 4px 20px rgba(0,0,0,0.08); height: 420px; display: flex; flex-direction: column; padding: 22px 18px 24px;">
+
+      <div style="font-size: 16px; font-weight: 700; color: #5C3D2E; text-align: center; margin-bottom: 16px;">📊 Scoreboard</div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px; flex: 1;">
+        <div style="display: flex; align-items: center; justify-content: space-between; background: #FFE8CC; border-radius: 12px; padding: 10px 14px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 16px;">🥇</span>
+            <span style="font-size: 13px; font-weight: 700; color: #5C3D2E;">Sofia</span>
+          </div>
+          <span style="font-size: 16px; font-weight: 700; color: #E07A5F;">4</span>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; background: #F0E8DF; border-radius: 12px; padding: 10px 14px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 16px;">🥈</span>
+            <span style="font-size: 13px; font-weight: 700; color: #5C3D2E;">Mia</span>
+          </div>
+          <span style="font-size: 16px; font-weight: 700; color: #5C3D2E;">4</span>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; background: #F0E8DF; border-radius: 12px; padding: 10px 14px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 16px;">🥉</span>
+            <span style="font-size: 13px; font-weight: 600; color: #5C3D2E;">Leo</span>
+          </div>
+          <span style="font-size: 16px; font-weight: 700; color: #5C3D2E;">1</span>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; background: #F0E8DF; border-radius: 12px; padding: 10px 14px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 16px;">  </span>
+            <span style="font-size: 13px; font-weight: 600; color: #5C3D2E;">Jake</span>
+          </div>
+          <span style="font-size: 16px; font-weight: 700; color: #5C3D2E;">0</span>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 14px;">
+        <div style="background: #E07A5F; color: white; border-radius: 50px; padding: 12px; font-size: 13px; font-weight: 700; text-align: center; cursor: pointer; box-shadow: 0 3px 8px rgba(224,122,95,0.3);">
+          ▶ New Round
+        </div>
+        <div style="background: #FFF5EC; border: 1.5px solid #D4A574; color: #A07858; border-radius: 50px; padding: 11px; font-size: 12px; font-weight: 600; text-align: center; cursor: pointer;">
+          ⚙ Go to Settings
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

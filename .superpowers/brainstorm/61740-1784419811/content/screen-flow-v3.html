@@ -1,0 +1,78 @@
+<h2>Screen Flow — FITYMI (v3)</h2>
+<p class="subtitle">"New Round" loops back to Role Reveal. Does this look right?</p>
+
+<div style="font-family: sans-serif; max-width: 800px; margin: 0 auto;">
+
+  <!-- Row 1 -->
+  <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+    <div style="background: #f7e8d4; border: 2px solid #d4a574; border-radius: 14px; padding: 14px 18px; min-width: 130px; text-align: center;">
+      <div style="font-size: 22px;">🏠</div>
+      <div style="font-weight: 700; font-size: 13px; margin-top: 4px;">Home</div>
+      <div style="font-size: 11px; color: #888; margin-top: 3px;">Title screen<br>"New Game" button</div>
+    </div>
+    <div style="font-size: 20px; color: #aaa;">→</div>
+    <div style="background: #fdf0e8; border: 2px solid #d4a574; border-radius: 14px; padding: 14px 18px; min-width: 130px; text-align: center;">
+      <div style="font-size: 22px;">⚙️</div>
+      <div style="font-weight: 700; font-size: 13px; margin-top: 4px;">Setup</div>
+      <div style="font-size: 11px; color: #888; margin-top: 3px;">Add players<br>Pick categories<br>Hint on/off<br>Word vs Question mode</div>
+    </div>
+    <div style="font-size: 20px; color: #aaa;">→</div>
+    <div id="role-reveal" style="background: #eef4fb; border: 2px solid #7aabdb; border-radius: 14px; padding: 14px 18px; min-width: 130px; text-align: center; position: relative;">
+      <div style="font-size: 22px;">👀</div>
+      <div style="font-weight: 700; font-size: 13px; margin-top: 4px;">Role Reveal</div>
+      <div style="font-size: 11px; color: #888; margin-top: 3px;">Pass phone<br>Hold to reveal<br>One player at a time</div>
+      <!-- "New Round" loop indicator -->
+      <div style="position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-size: 11px; color: #7aabdb; white-space: nowrap; font-weight: 600;">⬆ New Round loops here</div>
+    </div>
+    <div style="font-size: 20px; color: #aaa;">→</div>
+    <div style="background: #eef4fb; border: 2px solid #7aabdb; border-radius: 14px; padding: 14px 18px; min-width: 130px; text-align: center;">
+      <div style="font-size: 22px;">🎮</div>
+      <div style="font-weight: 700; font-size: 13px; margin-top: 4px;">Gameplay</div>
+      <div style="font-size: 11px; color: #888; margin-top: 3px;">Word game (2 min timer)<br>— or —<br>Question game (app-directed)</div>
+    </div>
+  </div>
+
+  <!-- Arrow down on right -->
+  <div style="text-align: right; padding-right: 74px; font-size: 20px; color: #aaa; margin-bottom: 12px;">↓</div>
+
+  <!-- Row 2 (reversed) -->
+  <div style="display: flex; align-items: center; gap: 12px; justify-content: flex-end; margin-bottom: 12px;">
+    <div style="background: #f7e8d4; border: 2px solid #d4a574; border-radius: 14px; padding: 14px 18px; min-width: 130px; text-align: center;">
+      <div style="font-size: 22px;">🔄</div>
+      <div style="font-weight: 700; font-size: 13px; margin-top: 4px;">Round End</div>
+      <div style="font-size: 11px; color: #888; margin-top: 3px;">📊 Running scoreboard<br>─────────────<br>▶ New Round<br>⚙ Go to Settings</div>
+    </div>
+    <div style="font-size: 20px; color: #aaa;">←</div>
+    <div style="background: #f0f9f0; border: 2px solid #7ac47a; border-radius: 14px; padding: 14px 18px; min-width: 130px; text-align: center;">
+      <div style="font-size: 22px;">🏆</div>
+      <div style="font-weight: 700; font-size: 13px; margin-top: 4px;">Results</div>
+      <div style="font-size: 11px; color: #888; margin-top: 3px;">Reveal imposter<br>Who won this round</div>
+    </div>
+    <div style="font-size: 20px; color: #aaa;">←</div>
+    <div style="background: #f0f9f0; border: 2px solid #7ac47a; border-radius: 14px; padding: 14px 18px; min-width: 130px; text-align: center;">
+      <div style="font-size: 22px;">🗳️</div>
+      <div style="font-weight: 700; font-size: 13px; margin-top: 4px;">Voting</div>
+      <div style="font-size: 11px; color: #888; margin-top: 3px;">Each player taps<br>who they think<br>is the imposter</div>
+    </div>
+  </div>
+
+  <!-- Loop arrow description -->
+  <div style="margin-top: 8px; display: flex; justify-content: space-between; align-items: flex-start;">
+    <!-- Left: loop back arrow -->
+    <div style="background: #eef4fb; border: 1.5px dashed #7aabdb; border-radius: 10px; padding: 10px 16px; font-size: 12px; color: #4a7da8; max-width: 320px;">
+      <strong>New Round loop:</strong> same players, new imposter randomly chosen, new word picked, new starting player — goes straight to Role Reveal
+    </div>
+    <!-- Right: settings arrow -->
+    <div style="background: #fdf0e8; border: 1.5px dashed #d4a574; border-radius: 10px; padding: 10px 16px; font-size: 12px; color: #a07040; max-width: 280px;">
+      <strong>Go to Settings:</strong> returns to Home to change players, categories, or mode and start a fresh game
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div style="margin-top: 20px; display: flex; gap: 20px; font-size: 12px; color: #666; justify-content: center;">
+    <span><span style="display:inline-block; width:12px; height:12px; background:#f7e8d4; border:1.5px solid #d4a574; border-radius:3px; margin-right:5px; vertical-align:middle;"></span>Persistent</span>
+    <span><span style="display:inline-block; width:12px; height:12px; background:#eef4fb; border:1.5px solid #7aabdb; border-radius:3px; margin-right:5px; vertical-align:middle;"></span>Per-round</span>
+    <span><span style="display:inline-block; width:12px; height:12px; background:#f0f9f0; border:1.5px solid #7ac47a; border-radius:3px; margin-right:5px; vertical-align:middle;"></span>Post-round</span>
+  </div>
+
+</div>
