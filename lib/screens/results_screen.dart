@@ -11,8 +11,53 @@ class ResultsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(gameProvider);
     final round = state.round!;
-    final players = state.players;
     final notifier = ref.read(gameProvider.notifier);
+
+    if (round.isTrollRound) {
+      return Scaffold(
+        body: SafeArea(
+          child: Column(
+            children: [
+              const Expanded(
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(24, 40, 24, 0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text('🃏', style: TextStyle(fontSize: 56)),
+                      SizedBox(height: 12),
+                      Text(
+                        'Troll Round!',
+                        style: TextStyle(
+                          color: kColorTextDark,
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      SizedBox(height: 4),
+                      Text(
+                        'You were all played — no points this round.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: kColorTextMid, fontSize: 13),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+                child: CtaButton(
+                  label: 'See Scores →',
+                  onPressed: () => notifier.proceedToRoundEnd(),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    final players = state.players;
     final imposterName = players[round.imposterIndex].name;
     final wins = notifier.teamWins;
 
@@ -131,8 +176,7 @@ class ResultsScreen extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
               child: CtaButton(
                 label: 'See Scores →',
-                onPressed: () =>
-                    ref.read(gameProvider.notifier).proceedToRoundEnd(),
+                onPressed: () => notifier.proceedToRoundEnd(),
               ),
             ),
           ],

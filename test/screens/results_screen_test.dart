@@ -18,6 +18,31 @@ ProviderContainer makeResultsContainer() {
   return c;
 }
 
+class _TrollGameNotifier extends GameNotifier {
+  @override
+  void startGame() {
+    super.startGame();
+    if (state.round != null) {
+      state = state.copyWith(round: state.round!.copyWith(isTrollRound: true));
+    }
+  }
+}
+
+ProviderContainer makeTrollResultsContainer() {
+  final c = ProviderContainer(
+    overrides: [gameProvider.overrideWith(_TrollGameNotifier.new)],
+  );
+  final n = c.read(gameProvider.notifier);
+  n.addPlayer('Sofia'); n.addPlayer('Mia'); n.addPlayer('Jake');
+  n.toggleCategory(Category.food);
+  n.startGame();
+  n.incrementRoleReveal(); n.incrementRoleReveal(); n.incrementRoleReveal();
+  n.startGameplay();
+  n.endCurrentGame();
+  n.castVote('Sofia', 'Mia'); n.castVote('Mia', 'Jake'); n.castVote('Jake', 'Sofia');
+  return c;
+}
+
 void main() {
   testWidgets('Results screen shows See Scores button', (tester) async {
     final c = makeResultsContainer();
@@ -34,5 +59,15 @@ void main() {
     await tester.pumpWidget(UncontrolledProviderScope(
       container: c, child: const MaterialApp(home: ResultsScreen())));
     expect(find.textContaining(imposterName), findsWidgets);
+  });
+
+  testWidgets('Results screen shows troll round UI', (tester) async {
+    final c = makeTrollResultsContainer();
+    addTearDown(c.dispose);
+    await tester.pumpWidget(UncontrolledProviderScope(
+      container: c, child: const MaterialApp(home: ResultsScreen())));
+    expect(find.textContaining('Troll Round'), findsOneWidget);
+    expect(find.textContaining('no points'), findsOneWidget);
+    expect(find.textContaining('See Scores'), findsOneWidget);
   });
 }
