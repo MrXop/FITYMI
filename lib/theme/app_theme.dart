@@ -35,7 +35,7 @@ const kPlayerTextColors = [
 ThemeData buildAppTheme() {
   return ThemeData(
     scaffoldBackgroundColor: kColorBackground,
-    colorScheme: ColorScheme.light(
+    colorScheme: const ColorScheme.light(
       primary: kColorPrimary,
       secondary: kColorSecondary,
       surface: kColorBackground,
