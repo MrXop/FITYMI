@@ -304,5 +304,11 @@ void main() {
       n.startGame();
       expect(container.read(gameProvider).round!.isTrollRound, false);
     });
+
+    test('trollModeEnabled defaults to false', () {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      expect(container.read(gameProvider).trollModeEnabled, false);
+    });
   });
 }

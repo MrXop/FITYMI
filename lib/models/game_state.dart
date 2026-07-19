@@ -8,6 +8,7 @@ class GameState {
   final List<Category> selectedCategories;
   final bool hintEnabled;
   final GameMode gameMode;
+  final bool trollModeEnabled;
   final RoundData? round;
 
   const GameState({
@@ -16,6 +17,7 @@ class GameState {
     required this.selectedCategories,
     required this.hintEnabled,
     required this.gameMode,
+    this.trollModeEnabled = false,
     this.round,
   });
 
@@ -25,6 +27,7 @@ class GameState {
         selectedCategories: [],
         hintEnabled: false,
         gameMode: GameMode.word,
+        trollModeEnabled: false,
       );
 
   GameState copyWith({
@@ -33,6 +36,7 @@ class GameState {
     List<Category>? selectedCategories,
     bool? hintEnabled,
     GameMode? gameMode,
+    bool? trollModeEnabled,
     RoundData? round,
     bool clearRound = false,
   }) {
@@ -42,6 +46,7 @@ class GameState {
       selectedCategories: selectedCategories ?? this.selectedCategories,
       hintEnabled: hintEnabled ?? this.hintEnabled,
       gameMode: gameMode ?? this.gameMode,
+      trollModeEnabled: trollModeEnabled ?? this.trollModeEnabled,
       round: clearRound ? null : (round ?? this.round),
     );
   }
